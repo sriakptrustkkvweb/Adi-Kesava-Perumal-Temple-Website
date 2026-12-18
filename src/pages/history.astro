@@ -1,0 +1,54 @@
+---
+import { Content as TempleHistoryContent } from '../content/temple-history.md';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Temple History"
+	description="Temple introduction, history, renovations and Agama tradition."
+>
+	<article class="temple-history" lang="ta">
+		<TempleHistoryContent />
+	</article>
+</BaseLayout>
+
+<style>
+	.temple-history {
+		width: 100%;
+		max-width: 65rem;
+		margin-inline: auto;
+		color: var(--colour-accent);
+		overflow-wrap: anywhere;
+	}
+
+	:global(.temple-history h3) {
+		margin-block: 0 var(--space-md);
+		color: var(--colour-accent);
+		font-size: clamp(1.25rem, 1.125rem + 0.375vw, 1.5rem);
+		line-height: 1.65;
+	}
+
+	:global(.temple-history p) {
+		width: 100%;
+		max-width: none;
+		margin: 0 auto var(--space-md);
+		font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+		line-height: 1.9;
+	}
+
+	:global(.temple-history ul) {
+		margin: 0 0 var(--space-lg);
+		padding-inline-start: 1.5rem;
+	}
+
+	:global(.temple-history li) {
+		margin-bottom: var(--space-sm);
+		padding-inline-start: 0.25rem;
+		font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+		line-height: 1.9;
+	}
+
+	:global(.temple-history li::marker) {
+		color: var(--colour-accent);
+	}
+</style>---
