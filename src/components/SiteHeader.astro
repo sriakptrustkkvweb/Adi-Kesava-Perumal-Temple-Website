@@ -1,7 +1,7 @@
 ---
 const navigationItems = [
-	{ label: 'Home', href: '/', active: true },
-	{ label: 'Temple History', href: '/history/' },
+	{ label: 'Home', href: '/', implemented: true },
+	{ label: 'Temple History', href: '/history/', implemented: true },
 	{ label: 'Deities', href: '/deities/' },
 	{ label: 'Temple Timings', href: '/timings/' },
 	{ label: 'Location & Contact', href: '/location/' },
@@ -41,15 +41,15 @@ const navigationItems = [
 		<nav aria-label="Main navigation">
 			<ul class="site-navigation">
 				{
-					navigationItems.map(({ label, href }) => {
+					navigationItems.map(({ label, href, implemented }) => {
 						const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 						const targetPath = href.replace(/\/+$/, '') || '/';
 						const active = currentPath === targetPath;
 
 						return (
 							<li>
-								{active ? (
-									<a href={href} aria-current="page">
+								{implemented ? (
+									<a href={href} aria-current={active ? 'page' : undefined}>
 										{label}
 									</a>
 								) : (
